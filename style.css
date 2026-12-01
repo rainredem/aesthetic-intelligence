@@ -102,11 +102,6 @@ img {
   background:#574239;
 }
 .hero {
-  min-height:min(760px,88svh);
-  display:grid;
-  grid-template-columns:1.04fr 1fr;
-  gap:6%;
-  align-items:center;
   padding-block:clamp(48px,6vw,105px);
 }
 .hero-copy h1 {
@@ -117,27 +112,13 @@ img {
   letter-spacing:-.047em;
   line-height:1.24;
   color:var(--text);
-  max-width:32ch;
+  max-width:42ch;
 }
 .intro {
   font-size:clamp(17px,1.35vw,21px);
   line-height:1.5;
   margin:20px 0 29px;
   max-width:45ch;
-}
-.hero-art {
-  position:relative;
-  isolation:isolate;
-  background:#201d19;
-  padding:clamp(10px,1.2vw,20px);
-  border:1px solid #4c4237;
-  box-shadow:10px 12px 0 -3px var(--bg),10px 12px 0 -2px #7c7368;
-}
-.hero-art img {
-  width:100%;
-  height:auto;
-  filter:saturate(.6);
-  outline:1px solid #63584b;
 }
 .problem-intro {
   max-width:74ch;
@@ -548,10 +529,6 @@ dialog .button {
   }
 }
 @media(max-width:850px) {
-  .hero {
-    gap:4%;
-  }
-
 .leaf button {
     font-size:18px;
   }
@@ -567,18 +544,11 @@ dialog .button {
     width:90%;
   }
   .hero {
-    grid-template-columns:1fr;
-    gap:32px;
-    min-height:0;
     padding:40px 0 48px;
   }
   .hero h1 {
     font-size:clamp(28px,7vw,47px);
     margin-bottom:22px;
-  }
-  .hero-art {
-    max-width:480px;
-    margin-right:8px;
   }
   .offer {
     font-size:clamp(23px,5.3vw,29px);
@@ -692,12 +662,10 @@ dialog .button {
   visibility:hidden;
   pointer-events:none;
 }
-/* The plaster wall and the dark wood mount frame the opening exhibit. */
 .hero { isolation:isolate; position:relative; color:#25221f; }
 .hero::before { content:""; position:absolute; z-index:-1; inset:0 calc((100% - 100vw)/2); background:linear-gradient(112deg,#c7c0b4,#b0a796 73%,#9a9080); }
 .hero .offer { color:#25221f; }
 .hero .intro { color:#3e3933; }
-.hero-art { padding:clamp(5px,.6vw,10px); box-shadow:inset 0 0 0 2px #4e4337,4px 8px 14px #342e2440; }
 .hero .button { background:#392626; border-color:#392626; }
 .hero .button:hover { background:#4d3530; }
 .hero + .problem { border:0; }
