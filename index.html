@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a17">
+  <title>Эстетический интеллект</title>
+  <meta name="description" content="Веб-сервис с лекциями по истории искусства для визуальных креаторов, маркетологов и основателей брендов.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/serif-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 42 39"><g fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 36V17a9.5 9.5 0 0 1 19 0v19Zm10 0V12a9.5 9.5 0 0 1 19 0v24Zm10 0V18a9 9 0 0 1 18 0v18ZM1 36h40"/></g></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 6.5h20v3a2.5 2.5 0 0 0 0 5v3H2v-3a2.5 2.5 0 0 0 0-5z"/><path stroke-dasharray="2 2" d="M16 7v10"/></g></symbol>
+  </svg>
+  <header class="masthead wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Эстетический<br>интеллект</span></a>
+    <nav aria-label="Разделы сайта"><a href="#program">Программа</a><a href="#lecture">Бесплатная лекция</a><a href="#rates">Тарифы подписки</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Эстетический <em>интеллект</em></h1>
+        <p>Веб-сервис с лекциями по истории искусства для визуальных креаторов, маркетологов и основателей брендов. Разбираем, как рождаются эстетики и как использовать их идеи в дизайне, контенте и продвижении.</p>
+        <a class="start" href="#lecture"><svg aria-hidden="true"><use href="#ticket"/></svg>Начать обучение</a>
+      </div>
+      <div class="exhibit"><div class="mount">
+        <!-- Rembrandt, Artist in His Studio. https://commons.wikimedia.org/wiki/File:Rembrandt_The_Artist_in_his_studio.jpg -->
+        <img src="assets/studio.webp" width="1640" height="1288" fetchpriority="high" alt="Рембрандт. Художник в мастерской">
+      </div></div>
+    </section>
+    <section class="problem wrap ruled" aria-labelledby="problem-title">
+      <div class="intro-pair"><h2 id="problem-title">Почему визуал <em>не цепляет?</em></h2>
+        <p>Когда вы ищете референсы только в своей нише, источниками становятся уже готовые решения. Берёте 3 референса из дизайна интерьеров — и получаете 4-й похожий интерьер. Вместе с понравившимися приёмами вы становитесь похожим на других и перестаёте выделяться.</p>
+      </div>
+      <div class="spot-row">
+        <!-- The Met Open Access, objects 257595 and 248311. Cropped public-domain photographs. -->
+        <div class="spotlight" role="img" aria-label="В луче прожектора — античная театральная маска и мраморная голова юноши">
+          <div class="light-pool"><img class="mask" alt="" src="assets/theatre.png" loading="lazy"><img class="head" alt="" src="assets/sculpture.png" loading="lazy"></div>
+        </div>
+        <p>Чтобы выйти из этого круга, нужны источники за пределами привычной области. Например, отправной точкой для интерьера может стать идея из театра, видеоарта или скульптуры предыдущих эпох.</p>
+      </div>
+    </section>
+    <section class="sequence triptych wrap ruled" id="triptych" aria-labelledby="triptych-title" data-sequence>
+      <div class="pinned">
+        <h2 id="triptych-title">Что история искусства <em>даёт вашим проектам</em></h2>
+        <div class="wings">
+          <article class="wing wing-left" id="wing-1" data-leaf>
+            <img src="assets/composition.webp" alt="Поль Сезанн. Корзина яблок" loading="lazy">
+            <div class="wing-label"><h3>Визуальные приёмы.</h3><p>Понимание того, как композиция, цвет, ритм и масштаб влияют на восприятие. Вы сможете выбирать их под смысл проекта и объяснять свои решения заказчику или команде.</p></div>
+          </article>
+          <article class="wing wing-right" id="wing-2" data-leaf>
+            <img src="assets/trends.webp" alt="Гюстав Кайботт. Парижская улица в дождливую погоду" loading="lazy">
+            <div class="wing-label"><h3>Понимание трендов.</h3><p>Эстетики возникают в ответ на события, настроения и ценности общества. Разбирая эти связи, легче понять, почему определённые образы становятся востребованными.</p></div>
+          </article>
+          <article class="wing wing-center" id="wing-3" data-leaf>
+            <img src="assets/attention.webp" alt="Кацусика Хокусай. Большая волна в Канагаве" loading="lazy">
+            <div class="wing-label"><h3>Работа с вниманием.</h3><p>Художники не только создавали произведения, но и добивались отклика: нарушали ожидания, обращались к знакомым символам, провоцировали дискуссии. Их стратегии можно рассматривать как материал для контента и продвижения.</p></div>
+          </article>
+        </div>
+        <div class="sequence-controls wing-controls" aria-label="Створки триптиха">
+          <button type="button" aria-controls="wing-1">Визуальные приёмы</button><button type="button" aria-controls="wing-2">Понимание трендов</button><button type="button" aria-controls="wing-3">Работа с вниманием</button>
+        </div>
+      </div>
+    </section>
+    <section class="sequence guide wrap ruled" id="program" aria-labelledby="program-title" data-sequence>
+      <div class="pinned">
+        <h2 id="program-title">Программа</h2>
+        <div class="sequence-controls bookmarks" aria-label="Закладки путеводителя"><button type="button" aria-controls="page-1">Основы эстетики</button><button type="button" aria-controls="page-2">История искусства</button></div>
+        <div class="book">
+          <article class="spread" id="page-1" data-leaf>
+            <div class="book-copy"><p>Начинаем с основ эстетики: учимся считывать изображения, различать внешнюю форму и заложенный в неё смысл. Затем разбираем методы создания концепций — работу с референсами, соединение идей из разных областей и переосмысление источников.</p></div>
+            <div class="drawing"><svg viewBox="0 0 260 195" aria-hidden="true" fill="none" stroke="currentColor"><g stroke-width="1"><circle cx="92" cy="99" r="52"/><circle cx="145" cy="99" r="52"/><circle cx="119" cy="60" r="30"/><path d="M40 151 168 47M40 99h157M92 159V37M145 159V37" stroke-dasharray="2 5"/></g><path d="M119 54a52 52 0 0 1 0 90 52 52 0 0 1 0-90Z" fill="currentColor" fill-opacity=".09"/><circle cx="119" cy="54" r="2" fill="currentColor"/><circle cx="119" cy="144" r="2" fill="currentColor"/></svg></div>
+          </article>
+          <article class="spread" id="page-2" data-leaf>
+            <div class="book-copy"><p>Далее проходим историю искусства от каменного века до XX века. Каждую эпоху рассматриваем через её контекст, художественные открытия и дальнейшее влияние на современную культуру.</p></div>
+            <div class="drawing"><svg viewBox="0 0 260 195" fill="none" stroke="currentColor" aria-hidden="true"><path d="M17 139h226M26 112l7-21 17-11 13 10-5 24-19 4zm7-21 11 8 6-19m-6 19-5 19m5-19 14 15M84 114h46m-43-3h40m-41-34h43l-21-10zm3 4h37m-34 2v25m5-25v25m9-25v25m5-25v25m9-25v25m5-25v25M149 114V85a18 18 0 0 1 36 0v29zm6-2V86a12 12 0 0 1 24 0v26M203 113l10-43 18 28-28 15zm13-27 21 29h-31"/><g fill="currentColor"><circle cx="45" cy="139" r="2.5"/><circle cx="108" cy="139" r="2.5"/><circle cx="168" cy="139" r="2.5"/><circle cx="219" cy="139" r="2.5"/></g></svg></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="service wrap ruled" aria-labelledby="service-title">
+      <div><h2 id="service-title">Как устроен <em>сервис</em></h2><p>Лекции доступны в записи. К каждой теме собраны книги и статьи для дальнейшего изучения — база находится внутри веб-сервиса.</p></div>
+      <!-- Rijksmuseum, Jan Davidsz. de Heem, Still Life with Books. Public domain. -->
+      <img src="assets/books.png" loading="lazy" alt="Стопка книг из натюрморта Яна Давидса де Хема">
+    </section>
+    <section class="lecture wrap ruled" aria-labelledby="lecture-title" id="lecture">
+      <h2 id="lecture-title">Бесплатная <em>лекция</em></h2>
+      <div class="frame"><div class="screen" id="player"><a class="play" href="https://youtu.be/VIEFjathTMc" aria-label="Смотреть бесплатную лекцию"><img src="assets/lecture.webp" alt="" loading="lazy"><span aria-hidden="true"></span></a></div></div>
+      <a class="youtube" href="https://youtu.be/VIEFjathTMc" aria-label="Смотреть лекцию на YouTube">YouTube</a>
+    </section>
+    <section class="rates wrap ruled" aria-labelledby="rates-title" id="rates">
+      <h2 id="rates-title">Тарифы <em>подписки</em></h2>
+      <fieldset><legend>Выберите срок доступа:</legend><div class="banners">
+        <label class="banner"><input type="radio" name="term" value="month" checked><span class="cloth"><span class="term">На месяц</span><strong>490</strong><span>муз</span><i aria-hidden="true"></i></span></label>
+        <label class="banner"><input type="radio" name="term" value="quarter"><span class="cloth"><span class="term">На 3 месяца</span><strong>1 290</strong><span>муз</span><i aria-hidden="true"></i></span></label>
+        <label class="banner"><input type="radio" name="term" value="year"><span class="cloth"><span class="term">На год</span><strong>3 990</strong><span>муз</span><i aria-hidden="true"></i></span></label>
+      </div></fieldset>
+    </section>
+    <section class="faq wrap ruled" aria-labelledby="faq-title"><h2 id="faq-title">Ответы на часто задаваемые <em>вопросы</em></h2>
+      <div class="cabinet">
+        <details><summary>Подойдёт ли сервис, если я никогда не изучал историю искусства?</summary><p>Да. Специальная подготовка не нужна: необходимые понятия и термины объясняются на примерах.</p></details>
+        <details><summary>Сколько времени нужно выделять на обучение?</summary><p>Обязательного расписания нет. Можно заниматься короткими подходами или выделять время на подробный разбор темы.</p></details>
+        <details><summary>Обязательно ли смотреть всё по порядку?</summary><p>Для первого знакомства рекомендуем начать с основ, затем двигаться по эпохам. Если у вас уже есть подготовка, можно выбирать темы под текущую задачу.</p></details>
+        <details><summary>Здесь учат работать в дизайнерских программах?</summary><p>Сервис посвящён идеям и принципам работы с визуалом. Технические инструкции по Figma, Photoshop и другим инструментам в программу не входят.</p></details>
+        <details><summary>Что произойдёт после окончания подписки?</summary><p>Доступ к платным материалам закроется. Чтобы продолжить обучение, потребуется продлить подписку.</p></details>
+      </div>
+    </section>
+    <div class="ticket-desk wrap"><a class="museum-ticket" href="#lecture" aria-label="Начать обучение"><span class="ticket-seal" aria-hidden="true"><svg><use href="#mark"/></svg></span><span>Начать <em>обучение</em></span><i aria-hidden="true"></i></a></div>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Эстетический<br>интеллект</span></a><a href="#program">Программа</a></footer>
+</body>
+</html>
