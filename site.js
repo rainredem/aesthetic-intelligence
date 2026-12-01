@@ -19,10 +19,7 @@ function makeTabs(group) {
   }
   buttons.forEach((button, i) => {
     button.setAttribute("role", "tab");
-    button.addEventListener("click", () => {
-      select(i);
-      if (group.classList.contains("notes")) guide.seek(i);
-    });
+    button.addEventListener("click", () => select(i));
     button.addEventListener("keydown", event => {
       const next = {ArrowRight:(i + 1) % buttons.length, ArrowLeft:(i + buttons.length - 1) % buttons.length, Home:0, End:buttons.length - 1}[event.key];
       if (next === undefined) return;
@@ -32,12 +29,20 @@ function makeTabs(group) {
     });
   });
   select(0);
-  return select;
 }
 
 const plates = [...document.querySelectorAll(".plate")];
 const tripPanel = document.querySelector(".trip-object");
-const tripButtons = [...document.querySelectorAll(".trip-controls button")];
+const tripButtons = plates.map(plate => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "plate-trigger";
+  button.setAttribute("aria-label", plate.querySelector("h3").textContent);
+  const inside = plate.querySelector(".inside");
+  inside.id = plate.id + "-text";
+  plate.append(button);
+  return button;
+});
 const reading = document.querySelector(".trip-reading");
 const captions = plates.map(plate => plate.querySelector("p").cloneNode(true));
 reading.replaceChildren(...captions);
@@ -63,16 +68,16 @@ function turnWings(position) {
   }
   tripButtons.forEach((button, i) => {
     button.setAttribute("aria-pressed", String(i === index && (compact.matches || position >= .45)));
-    button.setAttribute("aria-controls", compact.matches ? "trip-reading" : plates[i].id);
+    button.setAttribute("aria-controls", compact.matches ? "trip-reading" : plates[i].id + "-text");
     const open = [left,right,center][i] > .5;
-    plates[i].setAttribute("aria-hidden", String(compact.matches || !open));
+    plates[i].querySelector(".inside").setAttribute("aria-hidden", String(compact.matches || !open));
   });
 }
 reading.id = "trip-reading";
-const selectNote = makeTabs(document.querySelector(".notes"));
+makeTabs(document.querySelector(".notes"));
 makeTabs(document.querySelector(".files"));
 
-function scrollSequence(section, stages, show, continuous = false) {
+function scrollSequence(section, stages, show) {
   const content = section.querySelector(".pin");
   let step = 0, top = 0, current = -1;
   function set(stage) {
@@ -81,7 +86,7 @@ function scrollSequence(section, stages, show, continuous = false) {
   function update() {
     if (!step) return;
     const distance = (top - section.getBoundingClientRect().top) / step;
-    set(Math.min(stages, Math.max(0, continuous ? distance : Math.round(distance))));
+    set(Math.min(stages, Math.max(0, distance)));
   }
   function measure() {
     const height = Math.ceil(content.getBoundingClientRect().height);
@@ -91,13 +96,13 @@ function scrollSequence(section, stages, show, continuous = false) {
     section.style.setProperty("--travel", stages * step + "px");
     section.style.setProperty("--top", top + "px");
     section.classList.toggle("pinned", !!step);
-    if (continuous && !step) show(current);
+    if (!step) show(current);
     update();
   }
   function seek(stage) {
     if (step) {
-      window.scrollTo({top:window.scrollY+section.getBoundingClientRect().top-top+stage*step, behavior:continuous ? "smooth" : "instant"});
-      if (continuous) return;
+      window.scrollTo({top:window.scrollY+section.getBoundingClientRect().top-top+stage*step, behavior:"smooth"});
+      return;
     }
     set(stage);
   }
@@ -106,16 +111,15 @@ function scrollSequence(section, stages, show, continuous = false) {
   window.addEventListener("resize", measure);
   motion.addEventListener("change", measure);
   measure();
-  return {update, seek, isPinned:()=>!!step};
+  return {update, seek};
 }
-const trip = scrollSequence(document.querySelector(".trip"), 3, turnWings, true);
-const guide = scrollSequence(document.querySelector(".guide"), 1, selectNote);
+const trip = scrollSequence(document.querySelector(".trip"), 3, turnWings);
 tripButtons.forEach((button, i) => button.addEventListener("click", () => trip.seek(i+1)));
 let pending = false;
 window.addEventListener("scroll", () => {
   if (pending) return;
   pending = true;
-  requestAnimationFrame(() => {pending=false; trip.update(); guide.update();});
+  requestAnimationFrame(() => {pending=false; trip.update();});
 }, {passive:true});
 
 const player = document.querySelector("#player");

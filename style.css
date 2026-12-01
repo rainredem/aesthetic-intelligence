@@ -18,8 +18,8 @@
 }
 @font-face {
   font-family:Bergamasco;
-  src:local('Bergamasco Light'),url('assets/bergamasco-light.woff') format('woff');
-  font-weight:300;
+  src:local('Bergamasco'),url('assets/bergamasco.ttf') format('truetype');
+  font-weight:400;
   font-display:swap;
 }
 * {
@@ -42,7 +42,7 @@ h1,h2,h3,p,figure,fieldset {
   margin:0;
 }
 h1,h2,h3 {
-  font:300 1em/1.1 var(--head);
+  font:400 1em/1.1 var(--head);
   letter-spacing:-.028em;
   white-space:nowrap;
 }
@@ -434,7 +434,7 @@ legend {
   font-size:clamp(15px,1.5vw,22px);
 }
 .cloth strong {
-  font:300 clamp(22px,2.5vw,40px)/1.4 var(--head);
+  font:400 clamp(22px,2.5vw,40px)/1.4 var(--head);
   white-space:nowrap;
 }
 .woven {
@@ -513,7 +513,7 @@ dialog .button {
   background:#dfd8ca;
   color:#302921;
   mask:radial-gradient(circle 9px at 0 50%,transparent 98%,black) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,black) right/51% 100% no-repeat;
-  font:300 clamp(26px,3vw,44px)/1 var(--head);
+  font:400 clamp(26px,3vw,44px)/1 var(--head);
 }
 .museum-ticket::before {
   content:'';
@@ -707,16 +707,19 @@ dialog .button {
 .trip-object { display:grid; grid-template-columns:1fr 2fr 1fr; position:relative; isolation:isolate; perspective:1850px; perspective-origin:center 50%; margin:0 auto; max-width:1220px; }
 .plate { position:relative; grid-row:1; min-width:0; display:grid; }
 .left { grid-column:1; transform-origin:right center; }
-.middle { grid-column:2; }
+.middle { grid-column:2; z-index:0; }
 .right { grid-column:3; transform-origin:left center; }
 .inside,.outside { border:clamp(4px,.45vw,7px) solid var(--wood); box-shadow:inset 0 0 0 1px #8c8170,0 6px 12px #08060444; }
 .inside { display:flex; flex-direction:column; justify-content:center; padding:clamp(17px,2vw,34px); min-height:clamp(305px,26vw,395px); background:#c7bcaa; color:#24211e; }
-.inside h3 { font-weight:300; font-size:clamp(19px,1.68vw,29px); margin-bottom:16px; }
+.inside h3 { font-weight:400; font-size:clamp(19px,1.68vw,29px); margin-bottom:16px; }
 .inside p { color:inherit; font-size:clamp(16px,1.22vw,20px); line-height:1.52; }
 .middle .inside { text-align:center; align-items:center; background:#39332c; color:#ede8df; padding-inline:10%; }
 .middle .inside h3 { font-size:clamp(25px,2.4vw,36px); }
 .right .inside { background:#b9ad99; }
-.outside,.trip-controls,.trip-reading { display:none; }
+.outside,.trip-reading { display:none; }
+.plate-trigger { position:absolute; inset:0; z-index:3; width:100%; height:100%; padding:0; border:0; background:transparent; cursor:pointer; }
+.plate-trigger:focus-visible { outline:3px solid #d6bd91; outline-offset:-5px; }
+.js .outside { pointer-events:none; }
 .js .left,.js .right { z-index:2; transform-style:preserve-3d; }
 .js .left { transform:rotateY(var(--left-angle,180deg)); }
 .js .right { transform:rotateY(var(--right-angle,-180deg)); }
@@ -724,9 +727,7 @@ dialog .button {
 .js .outside { display:block; position:absolute; inset:0; transform:rotateY(180deg) translateZ(1px); background:#756650 url('assets/triptych-pigment.webp') left center / 200% 100% no-repeat; }
 .js .right .outside { background-position:right center; }
 .js .middle .inside p,.js .middle .inside h3 { opacity:var(--center-ink,0); }
-.js .trip-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:4px 24px; margin:clamp(16px,2vw,30px) auto 0; }
-.trip-controls button { border:0; border-bottom:1px solid #73695b; padding:9px 0; color:#c8c0b3; background:transparent; font:400 clamp(14px,1.12vw,18px)/1.4 var(--sans); }
-.trip-controls button:hover,.trip-controls button[aria-pressed=true] { border-color:#ddd1bb; color:#f1ece2; }
+
 @media(max-width:980px) {
   .js .trip-object { width:min(100%,670px); }
   .js .trip-object .inside { min-height:clamp(105px,26vw,225px); padding:0; background:#827566 url('assets/triptych-pigment.webp') left bottom / 280% 160%; }
@@ -736,11 +737,11 @@ dialog .button {
   .js .trip-reading { display:grid; max-width:62ch; min-height:8.1em; margin:18px auto 0; color:var(--text); }
   .js .trip-reading p { grid-area:1/1; color:inherit; }
   .js .trip-reading p[hidden] { display:block; visibility:hidden; }
-  .js .trip-controls { gap:3px 14px; justify-content:flex-start; max-width:62ch; }
+
   html:not(.js) .trip-object { display:block; }
   html:not(.js) .inside { min-height:0; padding:20px; text-align:left; align-items:start; }
 }
-@media(max-width:480px) { .js .trip-reading { font-size:17px; min-height:10em; } .js .trip-controls { gap:2px 12px; } .trip-controls button { font-size:14px; } }
+@media(max-width:480px) { .js .trip-reading { font-size:17px; min-height:10em; } }
 @media(min-width:981px) {
   .middle .inside { background:linear-gradient(#2c2823e8,#2c2823cf),url('assets/triptych-pigment.webp') center / cover; }
 }
