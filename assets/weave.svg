@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="210" viewBox="0 0 220 210" fill="none" stroke="#d6b7c1" opacity=".77">
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="210" viewBox="0 0 220 210" fill="none" stroke="#c0b29d" opacity=".77">
 <defs><g id="petal"><path d="M110 105Q29 68 110 0Q153 66 110 105ZM110 105Q55 61 110 0M110 105Q83 55 110 0M110 105Q117 48 110 0"/><path d="M110 105Q67 70 80 38M110 105Q143 78 132 48" stroke-width=".6"/></g></defs>
 <g stroke-width="1"><use href="#petal"/><use href="#petal" transform="rotate(90 110 105)"/><use href="#petal" transform="rotate(180 110 105)"/><use href="#petal" transform="rotate(270 110 105)"/><path d="M0 0Q110 18 110 105Q89 23 0 0ZM220 0Q110 18 110 105Q131 23 220 0ZM0 210Q110 192 110 105Q89 187 0 210ZM220 210Q110 192 110 105Q131 187 220 210Z"/><circle cx="110" cy="105" r="7"/><circle cx="110" cy="105" r="3"/></g>
 </svg>

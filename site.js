@@ -35,39 +35,70 @@ function makeTabs(group) {
   return select;
 }
 
-const leaves = [...document.querySelectorAll(".leaf")];
-function unfold(count) {
-  leaves.forEach((leaf, index) => {
-    const open = index < count;
-    leaf.classList.toggle("open", open);
-    leaf.querySelector("button").setAttribute("aria-expanded", String(open));
-    leaf.querySelector(".leaf-copy").setAttribute("aria-hidden", String(!open));
+const plates = [...document.querySelectorAll(".plate")];
+const tripPanel = document.querySelector(".trip-object");
+const tripButtons = [...document.querySelectorAll(".trip-controls button")];
+const reading = document.querySelector(".trip-reading");
+const captions = plates.map(plate => plate.querySelector("p").cloneNode(true));
+reading.replaceChildren(...captions);
+const compact = matchMedia("(max-width:980px)");
+let readingIndex = -1;
+
+function ease(value) {
+  const x = Math.max(0, Math.min(1, value));
+  return x*x*(3-2*x);
+}
+
+function turnWings(position) {
+  const left = motion.matches ? 1 : ease((position - .035) / .86);
+  const right = motion.matches ? 1 : ease((position - 1.07) / .87);
+  const center = motion.matches ? 1 : ease((position - 1.97) / .46);
+  tripPanel.style.setProperty("--left-angle", (180 * (1-left)).toFixed(2) + "deg");
+  tripPanel.style.setProperty("--right-angle", (-180 * (1-right)).toFixed(2) + "deg");
+  tripPanel.style.setProperty("--center-ink", center.toFixed(3));
+  const index = position >= 2.28 ? 2 : position >= 1.56 ? 1 : 0;
+  if (index !== readingIndex) {
+    captions.forEach((caption, i) => { caption.hidden = i !== index; });
+    readingIndex = index;
+  }
+  tripButtons.forEach((button, i) => {
+    button.setAttribute("aria-pressed", String(i === index && (compact.matches || position >= .45)));
+    button.setAttribute("aria-controls", compact.matches ? "trip-reading" : plates[i].id);
+    const open = [left,right,center][i] > .5;
+    plates[i].setAttribute("aria-hidden", String(compact.matches || !open));
   });
 }
+reading.id = "trip-reading";
 const selectNote = makeTabs(document.querySelector(".notes"));
 makeTabs(document.querySelector(".files"));
 
-function scrollSequence(section, stages, show, allowPin) {
+function scrollSequence(section, stages, show, continuous = false) {
   const content = section.querySelector(".pin");
   let step = 0, top = 0, current = -1;
   function set(stage) {
     if (stage !== current) { current = stage; show(stage); }
   }
   function update() {
-    if (step) set(Math.min(stages, Math.max(0, Math.round((top-section.getBoundingClientRect().top)/step))));
+    if (!step) return;
+    const distance = (top - section.getBoundingClientRect().top) / step;
+    set(Math.min(stages, Math.max(0, continuous ? distance : Math.round(distance))));
   }
   function measure() {
     const height = Math.ceil(content.getBoundingClientRect().height);
-    step = allowPin() && !motion.matches && height < innerHeight - 12 ? Math.min(350, Math.round(innerHeight * .42)) : 0;
+    step = !motion.matches && height < innerHeight - 12 ? Math.min(350, Math.round(innerHeight * .42)) : 0;
     top = Math.min(40, Math.max(0, (innerHeight-height)/2));
     section.style.setProperty("--height", height + "px");
     section.style.setProperty("--travel", stages * step + "px");
     section.style.setProperty("--top", top + "px");
     section.classList.toggle("pinned", !!step);
+    if (continuous && !step) show(current);
     update();
   }
   function seek(stage) {
-    if (step) window.scrollTo({top:window.scrollY+section.getBoundingClientRect().top-top+stage*step, behavior:"instant"});
+    if (step) {
+      window.scrollTo({top:window.scrollY+section.getBoundingClientRect().top-top+stage*step, behavior:continuous ? "smooth" : "instant"});
+      if (continuous) return;
+    }
     set(stage);
   }
   set(0);
@@ -77,24 +108,9 @@ function scrollSequence(section, stages, show, allowPin) {
   measure();
   return {update, seek, isPinned:()=>!!step};
 }
-const trip = scrollSequence(document.querySelector(".trip"), 3, unfold, () => innerWidth > 700);
-const guide = scrollSequence(document.querySelector(".guide"), 1, selectNote, () => true);
-leaves.forEach((leaf, index) => {
-  leaf.querySelector("button").addEventListener("click", () => {
-    trip.seek(leaf.classList.contains("open") ? index : index+1);
-  });
-});
-// On narrow or short viewports each shutter opens as its panel reaches the reader.
-const observer = new IntersectionObserver(entries => {
-  if (trip.isPinned() || motion.matches) return;
-  for (const entry of entries) {
-    if (entry.isIntersecting) {
-      const index = leaves.indexOf(entry.target);
-      if (!entry.target.classList.contains("open")) trip.seek(index+1);
-    }
-  }
-}, {rootMargin:"0px 0px -24% 0px",threshold:.4});
-leaves.forEach(leaf => observer.observe(leaf));
+const trip = scrollSequence(document.querySelector(".trip"), 3, turnWings, true);
+const guide = scrollSequence(document.querySelector(".guide"), 1, selectNote);
+tripButtons.forEach((button, i) => button.addEventListener("click", () => trip.seek(i+1)));
 let pending = false;
 window.addEventListener("scroll", () => {
   if (pending) return;
